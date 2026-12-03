@@ -13,14 +13,14 @@ Everything else (`PLAN.md`, tests, code) is produced during the session.
 1. Put `AGENTS.md` in your live coding repo. The agent loads it automatically — no special prompt needed.
 2. Give it the challenge description however is convenient: paste it into the prompt, link it, or drop it in a local file.
 
-`PLAN.md` is a scratch file, rewritten at the start of each session. Delete it between sessions — or add it to `.gitignore` — if you don't want a stale plan swept into a commit.
+`PLAN.md` is a scratch file, rewritten only when a session/challenge starts; follow-up requests update it in place. Delete it between sessions — or add it to `.gitignore` — if you don't want a stale plan swept into a commit.
 
 ## The flow
 
 | Step | What happens | Output |
 | --- | --- | --- |
 | Explore | Read the challenge, extract constraints | 3 bullets |
-| Plan | Break the work into ≤5 ordered tasks | `PLAN.md` |
+| Plan | Break the work into ≤5 ordered tasks | `PLAN.md` (read first, reconciled per request) |
 | Build | One task per iteration: failing test → pass → refactor → targeted test | working code, targeted test green |
 | Verify | Full build, architecture check, diff review, report | commit, or fix and re-run |
 
