@@ -1,16 +1,11 @@
 # AGENTS.md
 
-## Flow
-1. **Explore** — Read the request; summarize constraints in 3 bullets.
-2. **Plan** — Treat `PLAN.md` as the single source of truth, not scratch. Read it before writing.
-   - Continuation of the current objective → keep the plan: mark finished tasks `[x]`, add or adjust only what's unfinished.
-   - Different objective → move old tasks under `## Done`, then plan the new one.
-   - Overwrite the whole file only for a new session/challenge, and say so. Never silently drop an unfinished task. Keep ≤5 active (`[ ]`) tasks, and state in one line which case you chose.
-3. **Build** — One task per iteration, no batching. TDD: no production code before a failing test → pass → refactor → `./gradlew test --tests "<changed-class>"`. Check the task off in `PLAN.md` once its test is green.
-4. **Verify** — `./gradlew clean build archUnitCheck` + `git diff` review. Commit if green; if red, fix and re-run. Report every check as `PASS` / `FAIL` / `UNVERIFIED (reason)`.
+## Flow — 3·5·1
+1. Explore: 3 constraint bullets.
+2. Plan: ≤5 tasks in PLAN.md — read it, reconcile (reset only on new session), tick when green.
+3. Build: 1 task per iteration. TDD red → green → refactor; run the targeted test.
+4. Verify: `./gradlew clean build archUnitCheck` + `git diff`; report PASS/FAIL/UNVERIFIED; commit if green.
 
 ## Constraints
-- Keep changes minimal; no refactoring beyond the challenge scope.
-- `domain/` never imports `infra/`: ports live in `domain/`, adapters in `infra/`, injected via ports in tests. Enforced by `archUnitCheck`.
-- Run the smallest relevant check first; expand only when the touched area requires it. Never claim done without observed output.
-- Never weaken a test, lint rule, or type check to make a change pass.
+- Scope: minimal changes, no refactor beyond scope; domain never imports infra (ports in domain, adapters in infra).
+- Integrity: smallest check first, never claim done without output, never weaken a test/lint/type check.
